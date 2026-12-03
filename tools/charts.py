@@ -10,7 +10,7 @@ f1 = lambda x: f'{x:.1f}'
 sg = lambda x: f'{x:+.1f}'
 
 
-def scatter(models):
+def scatter(models, judge_only=()):
     """models: list of (key, name, org, logo). Returns (svg html, caption numbers)."""
     rows = [r for r in csv.DictReader(open(PD + 'task_physics_scatter.csv'))
             if all(r[k] for k in ('human_task', 'human_physics', 'judge_task', 'judge_physics'))]
@@ -66,6 +66,13 @@ def scatter(models):
         rs = [r for r in rows if r['model'] == k]
         m = mean(rs); per.append((name, m, len(rs)))
         o.append(arrow(*m, name, 'mdl', logo, len(rs)))
+    # generators added after release: Ego2ActJudge only (no human ratings), one blue dot + logo, drawn last
+    for name, logo, jt, jp, n in judge_only:
+        tip = f'{name} (n = {n} videos)\nEgo2ActJudge: Task {f1(jt)}, Physics {f1(jp)}\nNo human ratings (added after release)'
+        dots.append((X(jt), Y(jp))); bx, by = spot(X(jt), Y(jp))
+        o.append(f'<g class="mdl jo" tabindex=0 data-tip="{esc(tip)}" aria-label="{esc(tip)}">'
+                 f'<circle class=pj cx="{X(jt):.1f}" cy="{Y(jp):.1f}" r="4.5" fill="{JDG}"/>'
+                 f'<image href="assets/logos/{logo}.png" x="{bx:.1f}" y="{by:.1f}" width="14" height="14"/></g>')
     # single annotation: direction of the average human -> judge shift, in the empty lower-right corner
     import math
     dx, dy = A[2]-A[0], A[3]-A[1]; k = 26 / math.hypot(dx, dy)
@@ -80,30 +87,44 @@ def scatter(models):
     return ''.join(o), dict(n=len(rows), ht=A[0], hp=A[1], jt=A[2], jp=A[3], dt=A[2]-A[0], dp=A[3]-A[1], per=per)
 
 
-def stability(models):
+def stability(models, judge_only=(), sort='human'):
+    """sort='human': released models by human average, then judge_only rows below (as released).
+    sort='judge': every row by Ego2ActJudge average, highest first (judge_only rows interleaved)."""
     R = list(csv.DictReader(open(PD + 'trial_instability.csv')))
     d = {(r['evaluator'], r['model']): r for r in R}
     info = {k: (name, org, logo) for k, name, org, logo in models}
     order = sorted({r['model'] for r in R}, key=lambda k: -float(d[('Human', k)]['average']))
+    rows = [('rel', k) for k in order] + [('jo', j) for j in judge_only]
+    if sort == 'judge':
+        rows.sort(key=lambda r: -(float(d[('Ego2ActJudge', r[1])]['average']) if r[0] == 'rel' else r[1][3]))
     W, L, RR, GH = 380, 112, 12, 40
     X = lambda v: L + v / 100 * (W - L - RR)
-    H = 14 + GH * len(order) + 22
+    H = 14 + GH * len(rows) + 22
     o = [f'<svg class="ch st-ch" viewBox="0 0 {W} {H}" role="img" aria-labelledby="stT"><title id="stT">Worst seed, average and best-of-3 Final score per model</title><g class=grid>']
     for v in range(0, 101, 25):
         o.append(f'<line x1="{X(v)}" y1="8" x2="{X(v)}" y2="{H-22}"/><text x="{X(v)}" y="{H-8}" text-anchor=middle>{v}</text>')
     o.append('</g>')
-    for i, k in enumerate(order):
-        name, org, logo = info[k]; y0 = 14 + i * GH
-        o.append(f'<image href="assets/logos/{logo}.png" x="2" y="{y0+6}" width="16" height="16"/><text class=mn x="23" y="{y0+18}">{esc(name)}</text>')
-        for j, (ev, lab, c) in enumerate((('Human', 'Human', HUM), ('Ego2ActJudge', 'Ego2ActJudge', JDG))):
-            r = d[(ev, k)]; w, a, b = float(r['worst_seed']), float(r['average']), float(r['best_at_3']); y = y0 + 7 + j * 14
-            tip = f'{name} · {lab} ({r["cases"]} cases)\nWorst seed {f1(w)} · Average {f1(a)} · Best-of-3 {f1(b)}'
-            o.append(f'<g class=db tabindex=0 data-tip="{esc(tip)}" aria-label="{esc(tip)}" style="--c:{c}">'
-                     f'<rect class=hit x="{L}" y="{y-7}" width="{W-L-RR}" height="14"/>'
-                     f'<line class=seg pathLength=1 x1="{X(a):.1f}" y1="{y}" x2="{X(w):.1f}" y2="{y}"/>'
-                     f'<line class=seg pathLength=1 x1="{X(a):.1f}" y1="{y}" x2="{X(b):.1f}" y2="{y}"/>'
-                     f'<circle class=end cx="{X(w):.1f}" cy="{y}" r="2.6"/><circle class=end cx="{X(b):.1f}" cy="{y}" r="2.6"/>'
-                     f'<circle cx="{X(a):.1f}" cy="{y}" r="4.2" fill="{c}" stroke="#fff" stroke-width="1"/></g>')
+
+    def bar(y, c, tip, w, a, b):
+        o.append(f'<g class=db tabindex=0 data-tip="{esc(tip)}" aria-label="{esc(tip)}" style="--c:{c}">'
+                 f'<rect class=hit x="{L}" y="{y-7}" width="{W-L-RR}" height="14"/>'
+                 f'<line class=seg pathLength=1 x1="{X(a):.1f}" y1="{y}" x2="{X(w):.1f}" y2="{y}"/>'
+                 f'<line class=seg pathLength=1 x1="{X(a):.1f}" y1="{y}" x2="{X(b):.1f}" y2="{y}"/>'
+                 f'<circle class=end cx="{X(w):.1f}" cy="{y}" r="2.6"/><circle class=end cx="{X(b):.1f}" cy="{y}" r="2.6"/>'
+                 f'<circle cx="{X(a):.1f}" cy="{y}" r="4.2" fill="{c}" stroke="#fff" stroke-width="1"/></g>')
+
+    for i, (kind, k) in enumerate(rows):
+        y0 = 14 + i * GH
+        if kind == 'rel':
+            name, org, logo = info[k]
+            o.append(f'<image href="assets/logos/{logo}.png" x="2" y="{y0+6}" width="16" height="16"/><text class=mn x="23" y="{y0+18}">{esc(name)}</text>')
+            for j, (ev, lab, c) in enumerate((('Human', 'Human', HUM), ('Ego2ActJudge', 'Ego2ActJudge', JDG))):
+                r = d[(ev, k)]; w, a, b = float(r['worst_seed']), float(r['average']), float(r['best_at_3']); y = y0 + 7 + j * 14
+                bar(y, c, f'{name} · {lab} ({r["cases"]} cases)\nWorst seed {f1(w)} · Average {f1(a)} · Best-of-3 {f1(b)}', w, a, b)
+        else:   # generator added after release: Ego2ActJudge bar only
+            name, logo, w, a, b, cases = k; y = y0 + 7 + 14
+            o.append(f'<image href="assets/logos/{logo}.png" x="2" y="{y0+6}" width="16" height="16"/><text class=mn x="23" y="{y0+18}">{esc(name)}</text>')
+            bar(y, JDG, f'{name} · Ego2ActJudge ({cases} cases; no human ratings)\nWorst seed {f1(w)} · Average {f1(a)} · Best-of-3 {f1(b)}', w, a, b)
     o.append('</svg>')
     return ''.join(o)
 

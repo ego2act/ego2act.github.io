@@ -109,7 +109,7 @@
   </div>
   <details class="more"><summary>Models and settings</summary>
   <div class="tbl">
-    <p class="cap"><b>Table.</b> The six video models, how each was run and the exact version used. All models received the same prompt template, 480p output and seeds 101, 202 and 303.</p>
+    <p class="cap"><b>Table.</b> The video models (PAN&nbsp;2 added after release), how each was run and the exact version used. All models received the same prompt template, 480p output and seeds 101, 202 and 303.</p>
     <div class="scroll"><table class="paper models"><thead><tr><th>Model</th><th>Access</th><th>Version</th><th>Notes</th></tr></thead><tbody>
 <tr><th scope=row>Seedance-2.0</th><td>OpenRouter</td><td><code>bytedance/seedance-2.0</code></td><td>16:9, up to 15 s</td></tr>
 <tr><th scope=row>Kling-v3-Pro</th><td>OpenRouter</td><td><code>kwaivgi/kling-v3.0-pro</code></td><td>16:9, up to 15 s</td></tr>
@@ -117,6 +117,7 @@
 <tr><th scope=row>Grok-1.5</th><td>OpenRouter</td><td><code>x-ai/grok-imagine-video-1.5</code></td><td>16:9, up to 15 s</td></tr>
 <tr><th scope=row>MiniMax-H3</th><td>Local, SGLang</td><td><code>MiniMaxAI/MiniMax-H3</code></td><td>4:3 native, up to 15 s, 24 fps, 35 steps</td></tr>
 <tr><th scope=row>Cosmos-3 Nano</th><td>Local, SGLang</td><td><code>nvidia/Cosmos3-Nano</code></td><td>16:9, up to 15 s, 24 fps, 35 steps, guidance 4.0, flow shift 10.0</td></tr>
+<tr><th scope=row>PAN&nbsp;2</th><td>Provider&rsquo;s hosted benchmark API</td><td><code>IFM/PAN2</code></td><td>16:9 canvas (other frames letterboxed, bars cropped off), 15 s, prompt rewriter always on</td></tr>
     </tbody></table></div>
     <p class="fn">Local models ran on NVIDIA A100 hardware. Cosmos-3 Nano is the Nano variant of Cosmos 3, so its results describe that variant only.</p>
   </div></details>
@@ -153,7 +154,7 @@
       <figure class="fig chart c-st">
         <div class="lgd"><span><i style="background:#d4a017"></i>Human</span><span><i style="background:#3d8bc4"></i><span class=sc>Ego2ActJudge</span></span></div>
         <div class=chbox>{{STAB}}<div class=ctip role=status aria-live=polite></div></div>
-        <figcaption><b>3-seed stability.</b> Final score per model, drawn from the worst seed through the average (dot) to the best of 3 seeds and sorted by the human average.</figcaption>
+        <figcaption><b>3-seed stability.</b> Final score per model, drawn from the worst seed through the average (dot) to the best of 3 seeds and sorted by the <span class=sc>Ego2ActJudge</span> average, highest first.</figcaption>
       </figure>
       <figure class="fig c-ab">
         <img src="assets/img/rubric_ablation.webp" width="685" height="295" alt="Rubric ablation: average MAE per variant, lower is better" loading=lazy decoding=async>

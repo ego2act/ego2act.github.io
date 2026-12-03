@@ -77,7 +77,7 @@
     b.setAttribute('aria-pressed', on); card.classList.toggle('show-frames', on);
   });
 
-  // ---- comparison: start image + human + six generators for one selected case
+  // ---- comparison: start image + human + every generator for one selected case
   fetch('data/examples.json').then(function (r) { return r.json(); }).then(function (D) {
     // small outline icons for the example cases; parts animate on hover / when selected
     var CASE_ICON = {
@@ -89,7 +89,8 @@
     var sel = document.getElementById('cmp-sel'), cmp = document.getElementById('cmp');
     // Caption = [logo or person icon] name [score pill]; mirrors the markup tools/build.py writes.
     var LOGO = { seedance_2_0: ['bytedance', 'ByteDance'], kling_v3_pro: ['kuaishou', 'Kuaishou'], wan_2_7: ['alibaba', 'Alibaba'],
-      grok_imagine_video_1_5: ['xai', 'xAI'], minimax_h3: ['minimax', 'MiniMax'], cosmos_3: ['nvidia', 'NVIDIA'] };
+      grok_imagine_video_1_5: ['xai', 'xAI'], minimax_h3: ['minimax', 'MiniMax'], cosmos_3: ['nvidia', 'NVIDIA'],
+      pan_2: ['ifm', 'IFM'], ltx_2_3_22b: ['lightricks', 'Lightricks'] };
     var PERSON = '<svg class=pic viewBox="0 0 24 24" width=18 height=18 aria-hidden=true><circle cx="10" cy="7" r="4" fill="currentColor"/>' +
       '<path d="M2 21c0-4.4 3.6-8 8-8 1.6 0 3 .4 4.3 1.2" fill="currentColor"/><circle cx="17" cy="17" r="6" fill="#15803d"/>' +
       '<path d="M14.2 17.1l2 2 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';

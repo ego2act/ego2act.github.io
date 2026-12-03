@@ -18,12 +18,20 @@
    "Grok-1.5"
   ],
   [
+   "pan_2",
+   "PAN\u00a02"
+  ],
+  [
    "minimax_h3",
    "MiniMax-H3"
   ],
   [
    "cosmos_3",
    "Cosmos-3 Nano"
+  ],
+  [
+   "ltx_2_3_22b",
+   "LTX-2.3"
   ]
  ],
  "compare": [
@@ -60,6 +68,14 @@
     "cosmos_3": {
      "v": "assets/clips/make_coffee/cosmos_3",
      "f": 0.0
+    },
+    "pan_2": {
+     "v": "assets/clips/make_coffee/pan_2",
+     "f": 80.0
+    },
+    "ltx_2_3_22b": {
+     "v": "assets/clips/make_coffee/ltx_2_3_22b",
+     "f": 0.0
     }
    },
    "human": "assets/clips/make_coffee/human",
@@ -93,6 +109,14 @@
     "cosmos_3": {
      "v": "assets/clips/line_marker_calculator/cosmos_3",
      "f": null
+    },
+    "pan_2": {
+     "v": "assets/clips/line_marker_calculator/pan_2",
+     "f": 59.16079783099616
+    },
+    "ltx_2_3_22b": {
+     "v": "assets/clips/line_marker_calculator/ltx_2_3_22b",
+     "f": 0.0
     }
    },
    "human": "assets/clips/line_marker_calculator/human",
@@ -126,6 +150,14 @@
     "cosmos_3": {
      "v": "assets/clips/pour_milk/cosmos_3",
      "f": 0.0
+    },
+    "pan_2": {
+     "v": "assets/clips/pour_milk/pan_2",
+     "f": 100.0
+    },
+    "ltx_2_3_22b": {
+     "v": "assets/clips/pour_milk/ltx_2_3_22b",
+     "f": 0.0
     }
    },
    "human": "assets/clips/pour_milk/human",
@@ -158,6 +190,14 @@
     },
     "cosmos_3": {
      "v": "assets/clips/toothbrush_case/cosmos_3",
+     "f": 0.0
+    },
+    "pan_2": {
+     "v": "assets/clips/toothbrush_case/pan_2",
+     "f": 89.44271909999159
+    },
+    "ltx_2_3_22b": {
+     "v": "assets/clips/toothbrush_case/ltx_2_3_22b",
      "f": 0.0
     }
    },

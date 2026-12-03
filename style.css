@@ -686,3 +686,38 @@ table.lb thead tr:first-child>th:nth-child(3),table.lb thead tr:last-child>th:nt
 /* models and settings table: plain, left aligned, notes wrap, no highlighted column */
 .paper.models th,.paper.models td{text-align:left;background:none!important;white-space:normal;vertical-align:top}
 .paper.models td code{font-size:.82em;white-space:nowrap}
+
+/* N/A cells (models without human ratings): grey, above the yellow human-judge column */
+table.paper:not(.small):not(.lb) tbody tr>td.na{background:#d9d9d9;color:#555}
+table.lb tbody tr>td.na{background:#d9d9d9;color:#555}
+table.hm tbody tr.sep>*{border-top:0;box-shadow:0 -3px 0 -1px var(--ink)}
+
+/* News: newest first, small logo + date, as on vlmsarebiased.github.io */
+#news{margin-top:2.5rem}
+ul.news{list-style:none;margin:.6rem 0 0;padding:0;font-size:.97rem;line-height:1.55}
+ul.news li{display:flex;gap:.55rem;align-items:baseline;padding:.42rem 0;border-bottom:1px solid #eee}
+ul.news li:last-child{border-bottom:0}
+ul.news li>img,ul.news .ni{flex:0 0 18px;width:18px;height:18px;align-self:center;border-radius:3px;font-size:15px;line-height:18px;text-align:center}
+ul.news .nt{flex:1 1 auto;min-width:0}
+ul.news .nd{flex:0 0 5.6rem;font-weight:600;color:#666;font-variant-numeric:tabular-nums}
+@media (max-width:600px){ul.news li{flex-wrap:wrap}ul.news .nd{flex-basis:auto}}
+
+/* News: "New SoTA" in a moving rainbow (static rainbow if the reader asks for reduced motion) */
+ul.news img.il{width:15px;height:15px;vertical-align:-2px;margin-right:3px;border-radius:3px}
+ul.news li.hot{background:linear-gradient(90deg,rgba(255,215,0,.10),rgba(255,255,255,0));border-radius:6px;padding-left:.35rem;padding-right:.35rem}
+ul.news li.hot .ni{animation:nwPop 2.4s ease-in-out infinite}
+.sota{background:linear-gradient(90deg,#ff004c,#ff8a00,#ffd000,#2bd96b,#00b3ff,#7a5cff,#ff00c8,#ff004c);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;letter-spacing:.01em;margin-right:.25rem;
+  animation:nwRainbow 3s linear infinite,nwBlink 1.6s ease-in-out infinite}
+@keyframes nwRainbow{to{background-position:300% 0}}
+@keyframes nwBlink{50%{filter:brightness(1.35) drop-shadow(0 0 3px rgba(255,200,0,.7))}}
+@keyframes nwPop{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){.sota,ul.news li.hot .ni{animation:none}}
+ul.news img.il{display:inline-block!important}
+ul.news li>img,ul.news .ni{align-self:flex-start;margin-top:.2rem}
+
+/* heatmap: vertical group labels (Proprietary / Open-weight) in a narrow first column */
+table.hm th.grpv,table.hm th.grpv-h{width:18px;min-width:18px;max-width:18px;padding:0 2px 0 0;position:sticky;left:0;z-index:2;background:var(--bg,#fff)}
+table.hm th.grpv{text-align:center;vertical-align:middle;border-right:2px solid var(--muted)}
+table.hm th.grpv span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;display:inline-block}
+table.hm tbody th[scope=row]{left:20px}

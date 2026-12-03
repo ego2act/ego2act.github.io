@@ -132,13 +132,16 @@ _hper=3  # paper protocol: 3 successful + 3 unsuccessful human attempts per case
 V.update(b_cases=_bc,b_hper=_hper,b_human=_bc*2*_hper,b_models=len(MODELS),b_seeds=_seeds,b_gen=_bc*len(MODELS)*_seeds)
 V['b_total']=V['b_human']+V['b_gen']; assert V['b_total']==2640, V['b_total']
 import charts
-SCAT,SCN=charts.scatter(MODELS); STAB=charts.stability(MODELS); ABLN=charts.ablation()
+# PAN-2 (added after release, judge only): panel-case mean (scatter) and seed stability over its 110 cases,
+# from the frozen-judge scores (same rules as the paper's Figure 4 overlay)
+PAN2_SC=[('PAN\u00a02','ifm',85.23,91.78,78),('LTX-2.3','lightricks',20.80,20.42,52)]; PAN2_ST=[('PAN\u00a02','ifm',76.77,86.35,93.50,110),('LTX-2.3','lightricks',3.64,12.29,23.87,110)]
+SCAT,SCN=charts.scatter(MODELS,PAN2_SC); STAB=charts.stability(MODELS,PAN2_ST,sort='judge'); ABLN=charts.ablation()
 V.update(sc_n=SCN['n'],sc_ht=SCN['ht'],sc_hp=SCN['hp'],sc_jt=SCN['jt'],sc_jp=SCN['jp'],sc_dt=SCN['dt'],sc_dp=SCN['dp'])
 print('scatter', {k:(round(v,2) if isinstance(v,float) else v) for k,v in SCN.items() if k!='per'})
 for nm,m,n in SCN['per']: print('  ',nm,n,[round(x,1) for x in m])
 tpl=open(TOOLS+'template.html').read()
 # Table 2 / 3b: model logo before each generator row label
-for _k,_name,_org,_logo in MODELS:
+for _k,_name,_org,_logo in MODELS+[('pan_2','PAN\u00a02','IFM','ifm')]:   # PAN-2: Table 2 only (added after release)
     _img=f'<img src="assets/logos/{_logo}.png" width=16 height=16 alt="" class=rl onerror="this.remove()">'
     t2=t2.replace(f'<th scope=row>{_name}</th>',f'<th scope=row>{_img}{_name}</th>')
     t3=t3.replace(f'<th scope=row>{_name}</th>',f'<th scope=row>{_img}{_name}</th>')
